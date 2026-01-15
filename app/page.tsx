@@ -13,6 +13,7 @@ import SopLinksWidget from './components/SopLinksWidget'
 import AtisListWidget from './components/AtisListWidget'
 import ActiveControllersWidget from './components/ActiveControllersWidget'
 import FrequencyReferenceWidget from './components/FrequencyReferenceWidget'
+import FlightStripsWidget from './components/FlightStripsWidget'
 
 export default function ControllerDashboard() {
   const [isLocked, setIsLocked] = useState(true)
@@ -28,10 +29,11 @@ export default function ControllerDashboard() {
   const defaultLayout: Layout[] = [
     { i: 'radar', x: 0, y: 0, w: 8, h: 12, minW: 4, minH: 8 },
     { i: 'charts', x: 8, y: 0, w: 4, h: 12, minW: 3, minH: 8 },
-    { i: 'atis', x: 0, y: 12, w: 4, h: 10, minW: 3, minH: 6 },
-    { i: 'controllers', x: 4, y: 12, w: 4, h: 10, minW: 3, minH: 6 },
-    { i: 'frequencies', x: 8, y: 12, w: 4, h: 10, minW: 3, minH: 6 },
-    { i: 'sop', x: 0, y: 22, w: 12, h: 6, minW: 4, minH: 4 },
+    { i: 'flights', x: 0, y: 12, w: 12, h: 12, minW: 6, minH: 8 },
+    { i: 'atis', x: 0, y: 24, w: 4, h: 10, minW: 3, minH: 6 },
+    { i: 'controllers', x: 4, y: 24, w: 4, h: 10, minW: 3, minH: 6 },
+    { i: 'frequencies', x: 8, y: 24, w: 4, h: 10, minW: 3, minH: 6 },
+    { i: 'sop', x: 0, y: 34, w: 12, h: 6, minW: 4, minH: 4 },
   ]
 
   const [layouts, setLayouts] = useState<{ lg: Layout[] }>({
@@ -93,6 +95,7 @@ export default function ControllerDashboard() {
         >
           <div key="radar"><VatsimRadarWidget isDraggable={!isLocked} /></div>
           <div key="charts"><ChartFoxWidget isDraggable={!isLocked} /></div>
+          <div key="flights"><FlightStripsWidget isDraggable={!isLocked} /></div>
           <div key="atis"><AtisListWidget isDraggable={!isLocked} /></div>
           <div key="controllers"><ActiveControllersWidget isDraggable={!isLocked} /></div>
           <div key="frequencies"><FrequencyReferenceWidget isDraggable={!isLocked} /></div>
